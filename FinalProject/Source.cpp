@@ -1,5 +1,8 @@
 ﻿#include <GL/glut.h>
 #include <math.h>
+#include <windows.h>
+#include <mmsystem.h>
+#pragma comment(lib, "winmm.lib")
 
 float carPos = -10;
 float carPos2 = 10;
@@ -86,16 +89,12 @@ void drawCloud(float x, float y, float z, float s) {
     glScalef(s, s, s);
 
     glutSolidSphere(0.8, 15, 15);
-
     glTranslatef(0.7, 0.2, 0);
     glutSolidSphere(0.6, 15, 15);
-
     glTranslatef(0.6, -0.1, 0);
     glutSolidSphere(0.7, 15, 15);
-
     glTranslatef(-1.4, 0.4, 0);
     glutSolidSphere(0.5, 15, 15);
-
     glTranslatef(0.7, 0.1, 0.3);
     glutSolidSphere(0.6, 15, 15);
 
@@ -112,52 +111,48 @@ void drawGround() {
     glPopMatrix();
 }
 
-// ================== HOSPITAL ======================
+// ================== BUILDINGS ======================
 void drawHospital() {
     glPushMatrix();
     glTranslatef(-7, 1.5, -6);
-    
     drawCube(0.95, 0.95, 1.0, 4, 3, 3);
-    
+
     glColor3f(1.0, 0.0, 0.0);
     glTranslatef(0, 0.5, 1.51);
     glScalef(0.3, 1.0, 0.1);
     glutSolidCube(1);
     glPopMatrix();
-    
+
     glPushMatrix();
     glTranslatef(-7, 2.0, -4.49);
     glColor3f(1.0, 0.0, 0.0);
     glScalef(1.0, 0.3, 0.1);
     glutSolidCube(1);
     glPopMatrix();
-    
+
     glPushMatrix();
     glTranslatef(-7, 0.5, -4.4);
     drawCube(0.4, 0.25, 0.1, 0.8, 1.0, 0.1);
     glPopMatrix();
 }
 
-// ================== RESTAURANT ======================
 void drawRestaurant() {
     glPushMatrix();
     glTranslatef(-2, 1.0, -6);
-    
     drawCube(1.0, 0.5, 0.2, 3, 2, 2.5);
-    
+
     glColor3f(0.6, 0.1, 0.1);
     glTranslatef(0, 1.3, 0);
     glScalef(3.5, 0.3, 3);
     glutSolidCube(1);
     glPopMatrix();
-    
+
     glPushMatrix();
     glTranslatef(-2, 0.4, -4.7);
     drawCube(0.3, 0.2, 0.1, 0.6, 0.8, 0.1);
     glPopMatrix();
 }
 
-// ================== HOUSE ======================
 void drawHouse(float x, float z, float r, float g, float b, float scale = 1.0f) {
     glPushMatrix();
     glTranslatef(x, 0, z);
@@ -208,12 +203,12 @@ void drawPark() {
     glScalef(5, 0.1, 5);
     glutSolidCube(1);
     glPopMatrix();
-    
+
     drawTree(5.6, -7.0, 0.95);
     drawTree(7.0, -6.0, 1.05);
     drawTree(8.4, -7.4, 0.9);
     drawTree(6.2, -5.0, 0.85);
-    
+
     glPushMatrix();
     glTranslatef(7, 0.3, -4.5);
     drawCube(0.5, 0.3, 0.15, 1.5, 0.15, 0.5);
@@ -259,14 +254,14 @@ void drawStreet() {
         glutSolidCube(1);
         glPopMatrix();
     }
-    
+
     glPushMatrix();
     glColor3f(0.5, 0.5, 0.5);
     glTranslatef(0, 0.05, 3.1);
     glScalef(25, 0.15, 1.0);
     glutSolidCube(1);
     glPopMatrix();
-    
+
     glPushMatrix();
     glColor3f(0.5, 0.5, 0.5);
     glTranslatef(0, 0.05, -3.1);
@@ -390,102 +385,80 @@ void display() {
     drawCloud(0 + cloudOffset2, 11, -18, 1.35);
     drawCloud(10 + cloudOffset3, 9.5, -16, 1.15);
     drawCloud(-12 + cloudOffset4, 9, -12, 1.05);
-    
+
     drawGround();
     drawStreet();
-    
+
     drawHospital();
     drawRestaurant();
     drawPark();
-    
+
     drawHouse(-10, 7.2, 0.9, 0.85, 0.82, 0.95);
     drawHouse(-5, 7.0, 0.85, 0.7, 0.5, 1.0);
     drawHouse(0, 7.3, 0.75, 0.78, 0.9, 0.92);
     drawHouse(5, 7.0, 0.88, 0.82, 0.62, 1.03);
-    drawHouse(10, 7.2, 0.78, 0.62, 0.52, 0.96);
-
-    drawTree(-12, 5.5, 0.95);
-    drawTree(-2, 5.0, 0.85);
-    drawTree(3.5, 5.2, 0.9);
-    drawTree(12.8, 5.3, 0.9);
-
-    drawLamp(-8, 2.3);
-    drawLamp(-4, 2.3);
-    drawLamp(0, 2.3);
-    drawLamp(4, 2.3);
-    drawLamp(8, 2.3);
-    
-    drawLamp(-8, -2.3);
-    drawLamp(-4, -2.3);
-    drawLamp(0, -2.3);
-    drawLamp(4, -2.3);
-    drawLamp(8, -2.3);
+    drawHouse(10, 7.2, 0.88, 0.82, 0.62, 1.03);
 
     drawCar();
+
+    drawLamp(-3, 3);
+    drawLamp(3, 3);
+    drawLamp(-3, -3);
+    drawLamp(3, -3);
 
     glutSwapBuffers();
 }
 
-// ================== UPDATE ======================
-void update(int) {
-    carPos += 0.08;
+// ================== TIMER ======================
+void timer(int value) {
+    carPos += 0.1f;
     if (carPos > 12) carPos = -12;
 
-    carPos2 -= 0.06;
+    carPos2 -= 0.1f;
     if (carPos2 < -12) carPos2 = 12;
-    
-    cloudOffset1 += 0.01;
-    if (cloudOffset1 > 28) cloudOffset1 = -28;
 
-    cloudOffset2 += 0.007;
-    if (cloudOffset2 > 28) cloudOffset2 = -28;
+    cloudOffset1 += 0.005f;
+    cloudOffset2 += 0.004f;
+    cloudOffset3 += 0.003f;
+    cloudOffset4 += 0.002f;
 
-    cloudOffset3 += 0.012;
-    if (cloudOffset3 > 28) cloudOffset3 = -28;
-
-    cloudOffset4 += 0.006;
-    if (cloudOffset4 > 28) cloudOffset4 = -28;
-
-    sunRayAngle += 0.25;
+    sunRayAngle += 0.2f;
     if (sunRayAngle > 360) sunRayAngle -= 360;
 
     glutPostRedisplay();
-    glutTimerFunc(16, update, 0);
-}
-
-// ================== RESHAPE ======================
-void reshape(int w, int h) {
-    if (h == 0) h = 1;
-    float aspect = (float)w / h;
-
-    glViewport(0, 0, w, h);
-
-    glMatrixMode(GL_PROJECTION);
-    glLoadIdentity();
-    gluPerspective(50.0, aspect, 0.1, 150.0);
-
-    glMatrixMode(GL_MODELVIEW);
+    glutTimerFunc(16, timer, 0);
 }
 
 // ================== INIT ======================
 void init() {
     glEnable(GL_DEPTH_TEST);
-    glEnable(GL_BLEND);
-    glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
-    glClearColor(0.45, 0.75, 1.0, 1);
+    glClearColor(0.53f, 0.81f, 0.92f, 1.0f);
+
+    // شغل الصوت
+    PlaySound(TEXT("car.wav"), NULL, SND_ASYNC | SND_LOOP);
+}
+
+// ================== RESHAPE ======================
+void reshape(int w, int h) {
+    glViewport(0, 0, w, h);
+    glMatrixMode(GL_PROJECTION);
+    glLoadIdentity();
+    gluPerspective(60.0, (float)w / h, 1.0, 100.0);
+    glMatrixMode(GL_MODELVIEW);
 }
 
 // ================== MAIN ======================
 int main(int argc, char** argv) {
     glutInit(&argc, argv);
     glutInitDisplayMode(GLUT_DOUBLE | GLUT_RGB | GLUT_DEPTH);
-    glutInitWindowSize(1200, 750);
-    glutCreateWindow("PRO CITY - Modern OpenGL Scene");
+    glutInitWindowSize(1280, 720);
+    glutCreateWindow("3D City with Cars");
 
     init();
+
     glutDisplayFunc(display);
     glutReshapeFunc(reshape);
-    glutTimerFunc(0, update, 0);
+    glutTimerFunc(0, timer, 0);
 
     glutMainLoop();
     return 0;
